@@ -1,0 +1,13 @@
+{
+  "description": "Real HTTPS API + auto-generated docs page for a Roblox game's APIs",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "game-api-bridge",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "version": "1.0.0",
+  "license": "Unlicense"
+}

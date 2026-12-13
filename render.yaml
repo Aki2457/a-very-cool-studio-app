@@ -1,0 +1,26 @@
+# Flat version: every file sits at the repo root, no folders needed.
+# Upload these loose files to GitHub one by one (Add file -> Upload files):
+#   render.yaml  server.js  package.json     <- required for Render
+#   ApiBridge.server.lua  ApiConfig.lua  ExternalApiClient.lua
+#   PlayersApi.lua  StoreApi.lua  simulate-roblox.js  Procfile   <- optional backup
+#
+# IMPORTANT: this render.yaml replaces the old one (which expected a
+# server/ folder). Uploading a file with the same name overwrites it.
+#
+# Render auto-generates BRIDGE_KEY and API_KEY; copy them afterwards from
+# the service's Environment tab (BRIDGE_KEY -> Roblox ApiConfig,
+# API_KEY -> the Space control panel). Free plan sleeps when idle; the
+# game polling every 2s keeps it awake while playing.
+services:
+  - type: web
+    name: game-api-bridge
+    runtime: node
+    plan: free
+    buildCommand: "true"
+    startCommand: node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: BRIDGE_KEY
+        generateValue: true
+      - key: API_KEY
+        generateValue: true
